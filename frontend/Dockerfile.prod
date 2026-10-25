@@ -1,4 +1,8 @@
-FROM node:23.11-alpine AS base
+# Node 24 is a current LTS line. This was previously pinned to a non-LTS
+# major, which stopped receiving patches long before CVE-2026-111497 (the
+# Brotli decoder RCE) was fixed -- no patch for that line will ever exist.
+# Only even-numbered LTS lines belong here.
+FROM node:24-bookworm-slim AS base
 ENV PNPM_HOME="/pnpm"
 ENV PATH="$PNPM_HOME:$PATH"
 RUN corepack enable
