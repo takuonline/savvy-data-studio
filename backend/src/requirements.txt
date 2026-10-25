@@ -7,6 +7,9 @@ django-cors-headers~=4.3.1
 django-oauth-toolkit~=2.3.0
 django-debug-toolbar~=4.3.0
 whitenoise[brotli]==6.6.0
+# CVE-2026-111497 (brotli decoder OOB write). A transitive of whitenoise above,
+# pinned because installing it also makes httpx/urllib3 decode `br` outbound.
+Brotli==1.2.1
 drf-yasg~=1.21.7
 gunicorn==22.0.0
 psycopg2_binary==2.9.9
