@@ -20,12 +20,12 @@ ENV UV_LINK_MODE=copy
 RUN apt update &&  apt-get install gcc -y
 
 WORKDIR /app
-COPY ./src/requirements.txt /app/
+COPY ./src/requirements.txt ./src/constraints.txt /app/
 
 
 # Install dependencies including dev dependencies
 # Ref: https://docs.astral.sh/uv/guides/integration/docker/#intermediate-layers
-RUN --mount=type=cache,target=/root/.cache/pip uv pip install  -r requirements.txt --system
+RUN --mount=type=cache,target=/root/.cache/pip uv pip install -r requirements.txt -c constraints.txt --system
 
 
 

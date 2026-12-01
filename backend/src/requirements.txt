@@ -29,6 +29,9 @@ pypdf~=4.2.0
 chromadb~=0.5.0
 tiktoken~=0.6.0
 celery[redis]~=5.4.0
+# kombu 5.7 needs redis-py>=6.1 for the Redis transport, but celery 5.4[redis] caps
+# redis-py below 6, so an unpinned rebuild breaks the broker connection.
+kombu==5.6.2
 flower~=2.0.1
 unstructured>=0.24.1,<0.25  # CVE-2025-64712, CVE-2026-71428
 termcolor~=2.4.0
